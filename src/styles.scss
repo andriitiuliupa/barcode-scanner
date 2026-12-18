@@ -1,1 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@fontsource/roboto/index';
+
+:root {
+  --dpu-primary: #a0134a;
+  --dpu-surface: #ffffff;
+  --dpu-surface-alt: #f4f2f3;
+  --dpu-border: #e8e4e6;
+  --dpu-text: #1a1020;
+  --dpu-text-secondary: #7a6b80;
+  --dpu-shadow: 0 2px 8px rgb(160 19 74 / 0.15);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, sans-serif;
+  font-size: 16px;
+  color: var(--dpu-text);
+  background: var(--dpu-surface);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}

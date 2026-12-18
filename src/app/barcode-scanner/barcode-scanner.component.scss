@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.scanner-wrap {
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--dpu-surface);
+}
+
+.scanner-container {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: min(50vh, 360px);
+  min-height: 160px;
+  position: relative;
+  overflow: hidden;
+}
+
+.scanner-container ::ng-deep video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.scanner-container ::ng-deep canvas {
+  max-width: 100% !important;
+}
+
+.scanner-error {
+  padding: 0.75rem;
+  color: #d32f2f;
+  font-size: 0.875rem;
+  margin: 0;
+}

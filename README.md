@@ -1,59 +1,34 @@
-# BarcodeScanner
+# Barcode scanner
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.5.
+Standalone scanner page extracted from `SEKO.MySeko.DPU.Frontend`, retaining its
+Roboto typography, burgundy theme, card, textbox, and camera toggle styles.
+There is no authentication, backend configuration, or API integration.
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Development
 
 ```bash
-ng generate component component-name
+npm ci
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open `http://localhost:4200/` and allow camera access. The rear camera is preferred.
+A successful barcode or QR-code scan fills **Scan value** and closes the camera.
+Use the barcode button to scan again, or type/edit the value manually.
+Values are kept only in memory and are not submitted or persisted.
+
+Camera access requires HTTPS or localhost. For testing on a phone, serve over
+HTTPS with a certificate trusted by the phone:
 
 ```bash
-ng generate --help
+npm start -- --host 0.0.0.0 --ssl --ssl-cert /path/to/cert.pem --ssl-key /path/to/key.pem
 ```
 
-## Building
+If camera access fails, the page displays the error and manual entry remains available.
+Close and reopen the camera with the barcode button to retry after fixing permissions.
 
-To build the project run:
+## Build and tests
 
 ```bash
-ng build
+npm run build
+npm test -- --watch=false --browsers=ChromeHeadless
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
