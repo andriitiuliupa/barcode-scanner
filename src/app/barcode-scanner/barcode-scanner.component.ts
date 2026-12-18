@@ -42,10 +42,15 @@ export class BarcodeScannerComponent implements AfterViewInit, OnDestroy {
       await this.scanner.start(
         { facingMode: 'environment' },
         {
-          fps: 10,
-          qrbox: (width, height) => ({
-            width: Math.min(width, Math.max(160, Math.min(Math.floor(width * 0.78), 300))),
-            height: Math.min(height, Math.max(96, Math.min(Math.floor(height * 0.55), 200))),
+          fps: 15,
+          videoConstraints: {
+            facingMode: 'environment',
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+          },
+          qrbox: (w: number, h: number) => ({
+            width: Math.floor(w * 0.95),
+            height: Math.max(96, Math.min(Math.floor(h * 0.35), 200)),
           }),
         },
         (value) => {
