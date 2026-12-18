@@ -11,6 +11,8 @@ describe('BarcodeScannerComponent', () => {
   let clearSpy: jasmine.Spy<Html5Qrcode['clear']>;
 
   beforeEach(async () => {
+    const afterViewInit = BarcodeScannerComponent.prototype.ngAfterViewInit;
+    spyOn(BarcodeScannerComponent.prototype, 'ngAfterViewInit').and.resolveTo();
     startSpy = spyOn(Html5Qrcode.prototype, 'start').and.resolveTo(null);
     stopSpy = spyOn(Html5Qrcode.prototype, 'stop').and.resolveTo();
     clearSpy = spyOn(Html5Qrcode.prototype, 'clear');
@@ -21,8 +23,7 @@ describe('BarcodeScannerComponent', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(BarcodeScannerComponent);
-    start = fixture.componentInstance.ngAfterViewInit.bind(fixture.componentInstance);
-    spyOn(fixture.componentInstance, 'ngAfterViewInit').and.resolveTo();
+    start = () => afterViewInit.call(fixture.componentInstance);
     fixture.detectChanges();
   });
 
@@ -31,7 +32,15 @@ describe('BarcodeScannerComponent', () => {
 
     expect(startSpy).toHaveBeenCalledWith(
       { facingMode: 'environment' },
-      jasmine.objectContaining({ fps: 10, qrbox: jasmine.any(Function) }),
+      jasmine.objectContaining({
+        fps: 15,
+        videoConstraints: {
+          facingMode: 'environment',
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+        },
+        qrbox: jasmine.any(Function),
+      }),
       jasmine.any(Function),
       jasmine.any(Function),
     );

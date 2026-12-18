@@ -1,8 +1,20 @@
 # Barcode scanner
 
-Standalone scanner page extracted from `SEKO.MySeko.DPU.Frontend`, retaining its
+Standalone scanner pages based on `SEKO.MySeko.DPU.Frontend`, retaining its
 Roboto typography, burgundy theme, card, textbox, and camera toggle styles.
 There is no authentication, backend configuration, or API integration.
+
+The links at the top switch between two camera scanners with the same editable
+**Scan value** field:
+
+- **html5-qrcode** (`#/html5-qrcode`): the original scanner and its camera settings.
+- **zxing-wasm** (`#/zxing-wasm`): ZXing-C++ WebAssembly decoding of camera frames.
+
+Both pages prefer the rear camera at 1280x720. Switching pages stops the previous
+camera and opens the selected scanner with an empty value. Hash-based routes support
+direct links and refreshes on GitHub Pages without server rewrites.
+The WebAssembly reader is loaded only when needed and served from this app's
+`assets/zxing-wasm/` directory, not an external CDN. Camera images stay in the browser.
 
 ## Development
 

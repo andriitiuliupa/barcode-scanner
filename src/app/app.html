@@ -2,56 +2,17 @@
   <h1>Barcode scanner</h1>
 </header>
 
-<main class="scanner-page">
-  <section class="scanner-card" aria-labelledby="scan-title">
-    <h2 id="scan-title">Scan barcode</h2>
-    <div class="barcode-entry">
-      <div class="barcode-entry__field">
-        <label class="barcode-entry__label" for="scan-value">Scan value</label>
-        <div class="barcode-entry__row">
-          <input
-            #scanInput
-            id="scan-value"
-            class="barcode-entry__input"
-            type="text"
-            placeholder="Scan value"
-            autocomplete="off"
-            spellcheck="false"
-            [value]="scanValue()"
-            (input)="scanValue.set(scanInput.value)"
-          />
-          <button
-            type="button"
-            class="barcode-entry__toggle"
-            [class.barcode-entry__toggle--active]="scannerOpen()"
-            [attr.aria-expanded]="scannerOpen()"
-            aria-controls="barcode-scanner"
-            aria-label="Toggle camera scanner"
-            (click)="scannerOpen.set(!scannerOpen())"
-          >
-            <svg viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="2" y="4" width="3" height="48" rx="1" fill="currentColor" />
-              <rect x="8" y="4" width="2" height="48" rx="1" fill="currentColor" />
-              <rect x="13" y="4" width="4" height="48" rx="1" fill="currentColor" />
-              <rect x="20" y="4" width="2" height="48" rx="1" fill="currentColor" />
-              <rect x="25" y="4" width="3" height="48" rx="1" fill="currentColor" />
-              <rect x="31" y="4" width="2" height="48" rx="1" fill="currentColor" />
-              <rect x="36" y="4" width="4" height="48" rx="1" fill="currentColor" />
-              <rect x="43" y="4" width="2" height="48" rx="1" fill="currentColor" />
-              <rect x="48" y="4" width="3" height="48" rx="1" fill="currentColor" />
-              <rect x="54" y="4" width="5" height="48" rx="1" fill="currentColor" />
-              <rect x="62" y="4" width="2" height="48" rx="1" fill="currentColor" />
-              <rect x="67" y="4" width="3" height="48" rx="1" fill="currentColor" />
-            </svg>
-          </button>
-        </div>
-      </div>
-      @if (scannerOpen()) {
-        <app-barcode-scanner
-          id="barcode-scanner"
-          (barcodeScanned)="onBarcodeScanned($event)"
-        />
-      }
-    </div>
-  </section>
-</main>
+<nav class="scanner-nav" aria-label="Scanner pages">
+  <a
+    routerLink="/html5-qrcode"
+    routerLinkActive="scanner-nav__link--active"
+    ariaCurrentWhenActive="page"
+  >html5-qrcode</a>
+  <a
+    routerLink="/zxing-wasm"
+    routerLinkActive="scanner-nav__link--active"
+    ariaCurrentWhenActive="page"
+  >zxing-wasm</a>
+</nav>
+
+<router-outlet />

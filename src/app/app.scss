@@ -18,99 +18,34 @@
   }
 }
 
-.scanner-page {
-  padding: 1.5rem max(1rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom))
-    max(1rem, env(safe-area-inset-left));
-}
-
-.scanner-card {
-  background: var(--dpu-surface);
-  border-radius: 14px;
-  padding: 1.5rem;
-  box-shadow: var(--dpu-shadow);
-  border: 1px solid var(--dpu-border);
+.scanner-nav {
   display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
 
-  h2 {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--dpu-text);
-  }
-}
-
-.barcode-entry {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-
-  &__field {
+  a {
     display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  &__label {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--dpu-text-secondary);
-  }
-
-  &__row {
-    display: flex;
-    gap: 0.5rem;
-    align-items: stretch;
-  }
-
-  &__input {
-    flex: 1 1 0%;
-    min-width: 0;
-    width: 100%;
+    align-items: center;
+    min-height: 48px;
     padding: 0.75rem 1rem;
     border: 1px solid var(--dpu-border);
     border-radius: 10px;
-    font-size: 1rem;
-    font-family: inherit;
-    color: var(--dpu-text);
-    background: var(--dpu-surface);
-    min-height: 48px;
-    outline: none;
-
-    &:focus {
-      border-color: var(--dpu-primary);
-    }
-
-    &::placeholder {
-      color: var(--dpu-text-secondary);
-    }
-  }
-
-  &__toggle {
-    flex: 0 0 auto;
-    width: 52px;
-    height: 48px;
-    background: var(--dpu-surface-alt);
     color: var(--dpu-primary);
-    border: 1.5px solid var(--dpu-border);
-    border-radius: 10px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
+    background: var(--dpu-surface-alt);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
 
-    &--active {
-      background: var(--dpu-primary);
+    &.scanner-nav__link--active {
       color: #ffffff;
+      background: var(--dpu-primary);
       border-color: var(--dpu-primary);
     }
 
-    svg {
-      display: block;
-      width: 100%;
-      height: 100%;
+    &:focus-visible {
+      outline: 2px solid var(--dpu-primary);
+      outline-offset: 3px;
     }
   }
 }
